@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Review Summarizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Movie Review Summarizer</h1>
+    <p>Paste a review or a plot idea. Get pros, cons and a star rating.</p>
+  </header>
+
+  <section class="input-card">
+    <div class="modes" role="group" aria-label="Mode">
+      <button id="modeReview" class="mode active" type="button">Review</button>
+      <button id="modePlot" class="mode" type="button">Plot idea</button>
+    </div>
+    <textarea id="text" rows="7" placeholder="Paste a movie review here..."></textarea>
+    <div class="actions">
+      <button id="summarize" type="button">Summarize</button>
+      <button id="sample" class="ghost" type="button">Try a sample</button>
+      <button id="clear" class="ghost" type="button">Clear</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section id="result" class="result hidden" aria-live="polite">
+    <div class="rating-row">
+      <div>
+        <div id="stars" class="stars" aria-label="Rating"></div>
+        <p id="ratingText" class="rating-text"></p>
+      </div>
+      <button id="copy" class="ghost" type="button">Copy summary</button>
+    </div>
+    <div class="meter"><span id="meterFill"></span></div>
+    <div class="meter-labels"><span>Negative</span><span>Positive</span></div>
+
+    <div class="cols">
+      <div class="box pros"><h2>Pros</h2><ul id="pros"></ul></div>
+      <div class="box cons"><h2>Cons</h2><ul id="cons"></ul></div>
+    </div>
+
+    <div id="highlightWrap" class="box">
+      <h2>Your text, highlighted</h2>
+      <p id="highlighted" class="highlighted"></p>
+    </div>
+  </section>
+
+  <section class="history-card">
+    <div class="history-head"><h2>Past summaries</h2><button id="clearHistory" class="ghost small" type="button">Clear history</button></div>
+    <ul id="history"></ul>
+    <p id="historyEmpty" class="muted">Nothing here yet. Your last 5 summaries will show up here.</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
